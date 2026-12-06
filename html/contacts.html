@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CoworkingSpace | Контакты</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">COWORKINGSPACE</a>
+            <ul>
+                <li><a href="index.html">ГЛАВНАЯ</a></li>
+                <li><a href="services.html">УСЛУГИ</a></li>
+                <li><a href="contacts.html" class="active">КОНТАКТЫ</a></li>
+                <li><a href="booking.html">БРОНИРОВАНИЕ</a></li>
+                <li><a href="#" style="color: #c62828;" onclick="event.preventDefault(); loginAdmin();">АДМИН</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1 style="font-size: 36px;">СВЯЖИТЕСЬ С НАМИ</h1>
+        <p class="subtitle">Мы всегда рады ответить на ваши вопросы.</p>
+        
+        <!-- Используем новый класс contacts-grid для центрирования -->
+        <div class="contacts-grid">
+            <div class="card" style="padding: 30px;">
+                <h3>Наш адрес</h3>
+                <p style="margin-top: 15px;">г. Санкт-Петербург,<br>Невский проспект, д. 15, 3 этаж.</p>
+                <p style="margin-top: 15px;">Работаем ежедневно: с 08:00 до 22:00</p>
+            </div>
+            
+            <div class="card" style="padding: 30px;">
+                <h3>Напишите нам</h3>
+                <form onsubmit="event.preventDefault(); alert('Сообщение отправлено!'); this.reset();" style="margin-top: 15px;">
+                    <input type="text" placeholder="Ваше имя" required style="margin-bottom: 10px;">
+                    <input type="email" placeholder="Ваш Email" required style="margin-bottom: 10px;">
+                    <textarea rows="3" placeholder="Ваше сообщение" required style="margin-bottom: 10px;"></textarea>
+                    <button type="submit">ОТПРАВИТЬ</button>
+                </form>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center;">
+            <h2 style="font-size: 28px;">КАК НАС НАЙТИ</h2>
+            <iframe src="https://yandex.ru/map-widget/v1/?ll=30.315635%2C59.935714&z=16&text=Санкт-Петербург%2C%20Невский%20проспект%2C%2015" width="100%" height="400" frameborder="0" style="border-radius: 4px; border: 1px solid var(--border-color); margin-top: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);"></iframe>
+        </div>
+    </main>
+    <footer>&copy; 2026 COWORKINGSPACE. Все права защищены.</footer>
+
+    <script>
+        function loginAdmin() {
+            const pass = prompt("Введите пароль администратора:");
+            if (pass === null) return;
+            fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: pass })
+            }).then(res => {
+                if (res.ok) window.location.href = '/admin.html';
+                else alert("❌ Неверный пароль!");
+            });
+        }
+    </script>
+</body>
+</html>

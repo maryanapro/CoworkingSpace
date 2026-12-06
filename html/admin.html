@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CoworkingSpace | Админ-панель</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">COWORKINGSPACE</a>
+            <ul>
+                <li><a href="index.html">ГЛАВНАЯ</a></li>
+                <li><a href="services.html">УСЛУГИ</a></li>
+                <li><a href="contacts.html">КОНТАКТЫ</a></li>
+                <li><a href="booking.html">БРОНИРОВАНИЕ</a></li>
+                <li><a href="admin.html" class="active" style="color: #c62828;">АДМИН</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h1 style="text-align: center; font-size: 36px; color: var(--loft-blue-dark);">ПАНЕЛЬ АДМИНИСТРАТОРА</h1>
+        <p class="subtitle">Управление всеми активными бронированиями коворкинга</p>
+
+        <!-- Таблица с бронями -->
+        <div class="admin-table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Место</th>
+                        <th>Клиент (ФИО)</th>
+                        <th>Дата</th>
+                        <th>Время</th>
+                        <th>Сумма</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-table-body">
+                    <!-- Сюда JS будет вставлять строки -->
+                </tbody>
+            </table>
+        </div>
+        <div id="admin-message" style="text-align: center; margin-top: 20px; font-weight: bold;"></div>
+    </main>
+    
+    <footer>&copy; 2026 COWORKINGSPACE. Все права защищены.</footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const tbody = document.getElementById('admin-table-body');
+            const msgDiv = document.getElementById('admin-message');
+
+            async function loadBookings() {
+                try {
+                    const response = await fetch('/api/admin/bookings');
+                    const bookings = await response.json();
+                    
+                    tbody.innerHTML = '';
+                    if(bookings.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Нет активных бронирований</td></tr>';
+                        return;
+                    }
+
+                    bookings.forEach(b => {
+                        const tr = document.createElement('tr');
+                        
+                        // Для стула выводим "Стул (занято X из 15)", для столов - просто имя
+                        let placeName = b.name;
+                        if (b.capacity > 1) {
+                            placeName += `<br><small style="color:var(--text-muted)">Занято: ${b.booked_count} из ${b.capacity}</small>`;
+                        }
+
+                        tr.innerHTML = `
+                            <td><strong>${placeName}</strong></td>
+                            <td>${b.client_name}</td>
+                            <td>${b.booking_date}</td>
+                            <td>${b.start_time} - ${b.end_time}</td>
+                            <td>${b.total_price} ₽</td>
+    <button class="btn-cancel" onclick="cancelBooking(${b.id})">Отменить</button>
+    <button class="btn-cancel" style="color: var(--loft-blue); border-color: var(--loft-blue);" onclick="openEditModal(${b.id}, '${b.client_name}', '${b.booking_date}', '${b.start_time}', '${b.end_time}', ${b.total_price})">Изменить</button>
+</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+
+            window.cancelBooking = async function(id) {
+                if(!confirm("Вы уверены, что хотите отменить эту бронь?")) return;
+                
+                try {
+                    const response = await fetch(`/api/admin/cancel/${id}`, { method: 'POST' });
+                    const result = await response.json();
+                    
+                    msgDiv.style.color = '#2e7d32';
+                    msgDiv.textContent = result.message;
+                    setTimeout(() => msgDiv.textContent = '', 3000);
+                    
+                    loadBookings(); // Обновляем таблицу
+                } catch (error) {
+                    msgDiv.style.color = '#c62828';
+                    msgDiv.textContent = "Ошибка при отмене!";
+                }
+            };
+            // Открытие окна редактирования
+            window.openEditModal = function(id, fio, date, start, end, price) {
+                document.getElementById('edit-id').value = id;
+                document.getElementById('edit-fio').value = fio;
+                document.getElementById('edit-date').value = date;
+                document.getElementById('edit-start').value = start;
+                document.getElementById('edit-end').value = end;
+                document.getElementById('edit-price').value = price;
+                
+                document.getElementById('edit-modal').style.display = 'flex';
+            };
+
+            window.closeEditModal = function() {
+                document.getElementById('edit-modal').style.display = 'none';
+            };
+
+            // Сохранение изменений
+            document.getElementById('edit-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const id = document.getElementById('edit-id').value;
+                
+                const data = {
+                    fio: document.getElementById('edit-fio').value,
+                    date: document.getElementById('edit-date').value,
+                    start_time: document.getElementById('edit-start').value,
+                    end_time: document.getElementById('edit-end').value,
+                    total_price: parseInt(document.getElementById('edit-price').value)
+                };
+
+                try {
+                    const response = await fetch(`/api/admin/edit/${id}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    if(response.ok) {
+                        closeEditModal();
+                        loadBookings(); // Обновляем таблицу
+                    } else {
+                        alert("Ошибка при сохранении!");
+                    }
+                } catch (error) {
+                    alert("Ошибка сервера!");
+                }
+            });
+                    // Проверка, вошел ли админ
+        async function checkAuth() {
+            const response = await fetch('/api/admin/bookings'); // Пробуем сделать запрос
+            if (!response.ok) {
+                alert("Сначала введите пароль на главной странице!");
+                window.location.href = '/index.html'; // Выкидываем на главную
+            } else {
+                loadBookings(); // Если всё ок — грузим таблицу
+            }
+        }
+        checkAuth();
+            loadBookings();
+        });
+    </script>
+</body>
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ РЕДАКТИРОВАНИЯ -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeEditModal()">&times;</span>
+            <h2 style="text-align: center; font-family: 'Playfair Display', serif;">Редактирование</h2>
+            
+            <form id="edit-form" style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+                <input type="hidden" id="edit-id">
+                
+                <label>ФИО клиента:</label>
+                <input type="text" id="edit-fio" required>
+                
+                <label>Дата:</label>
+                <input type="date" id="edit-date" required>
+                
+                <label>Время начала:</label>
+                <input type="time" id="edit-start" required>
+                
+                <label>Время окончания:</label>
+                <input type="time" id="edit-end" required>
+                
+                <label>Итоговая сумма (₽):</label>
+                <input type="number" id="edit-price" required>
+                
+                <button type="submit" style="margin-top: 15px;">Сохранить изменения</button>
+            </form>
+        </div>
+    </div>
+</html>

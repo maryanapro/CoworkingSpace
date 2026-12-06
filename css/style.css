@@ -1,0 +1,376 @@
+/* Импорт строгих шрифтов из Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Roboto:wght@300;400;500&display=swap');
+
+:root {
+    --bg-color: #ffffff;         
+    --text-main: #333333;        
+    --text-muted: #888888;       
+    --loft-blue: #5a9bbd;        /* Синий цвет с картинки */
+    --loft-blue-dark: #3f7a99;
+    --border-color: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Roboto', sans-serif; /* Простой шрифт для текста */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Шапка */
+header {
+    background-color: #fff;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 25px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--loft-blue);
+}
+
+/* Основной контент */
+main {
+    flex: 1;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* Стилизация заголовков как на плакате */
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* Панель фильтрации (дата/время) */
+.filter-panel {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: #f9f9f9;
+    border: 1px solid var(--border-color);
+    border-radius: 4px; /* Острые углы, как на плакате */
+}
+
+.filter-panel label {
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+/* Сетка карточек */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Карточки */
+.card {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.desk-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+    line-height: 1;
+}
+
+.card-title {
+    font-weight: 500;
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: var(--text-main);
+}
+
+/* Ленточки для статуса (в стиле картинки) */
+.status-badge {
+    display: inline-block;
+    padding: 6px 15px;
+    background-color: var(--loft-blue);
+    color: white;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    /* Эффект ленточки */
+    clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+}
+
+.desk-card.booked .status-badge {
+    background-color: #9e9e9e;
+}
+
+/* Кнопки */
+button {
+    background-color: transparent;
+    color: var(--loft-blue);
+    border: 2px solid var(--loft-blue);
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    margin-top: 15px;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--loft-blue);
+    color: white;
+}
+
+button:disabled {
+    border-color: #ccc;
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Модальное окно */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 40px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    border-radius: 4px;
+    border-top: 5px solid var(--loft-blue); /* Синяя полоса сверху */
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #ccc;
+}
+
+.close-btn:hover { color: var(--text-main); }
+
+#booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+label {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--loft-blue);
+}
+
+#total-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    text-align: center;
+    color: var(--loft-blue);
+    margin-top: 10px;
+    padding: 15px;
+    background: #f0f5f8;
+    border: 1px solid var(--loft-blue);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border-color);
+    letter-spacing: 1px;
+}
+/* Стили для админ-панели (таблица) */
+.admin-table-container {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th, .admin-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 15px;
+}
+
+.admin-table th {
+    background-color: #f4f7f9;
+    color: var(--loft-blue-dark);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.admin-table tr:hover {
+    background-color: #fafbfc;
+}
+
+/* Кнопка отмены */
+.btn-cancel {
+    background-color: transparent;
+    color: #c62828;
+    border: 1px solid #c62828;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    width: auto;
+    margin: 0;
+}
+
+.btn-cancel:hover {
+    background-color: #c62828;
+    color: white;
+}
+/* ==========================================
+   СТИЛИ ДЛЯ КАРТИНОК В КАРТОЧКАХ
+   ========================================== */
+.card {
+    padding: 0; /* Убираем отступы у самой карточки */
+    overflow: hidden; /* Скрываем всё, что вылезает за края */
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img {
+    width: 100%;
+    height: 200px; /* Фиксированная высота, чтобы все карточки были ровными */
+    object-fit: cover; /* Картинка заполняет блок, не искажая пропорции */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Чтобы контент занимал оставшееся место */
+}
+
+/* Центрирование контактов */
+.contacts-grid {
+    max-width: 800px;
+    margin: 0 auto; /* Ставит блок ровно по центру */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Чтобы заголовки всегда были ровно по центру */
+h1 {
+    text-align: center;
+    width: 100%;
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CoworkingSpace | Бронирование</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">КОВОРКИНГ В ЛОФТЕ</a>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="services.html">Услуги</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="booking.html" class="active">Бронирование</a></li>
+                <li><a href="#" style="color: #c62828;" onclick="event.preventDefault(); loginAdmin();">АДМИН</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h1 style="text-align: center; font-size: 36px; letter-spacing: 2px;">ОНЛАЙН-БРОНИРОВАНИЕ</h1>
+        <p class="subtitle">Выберите дату и время, чтобы увидеть свободные места</p>
+
+        <!-- Выбор даты и времени прямо на странице -->
+        <div class="filter-panel">
+            <div>
+                <label>Дата:</label>
+                <input type="date" id="filter-date" onchange="loadWorkspaces()">
+            </div>
+            <div>
+                <label>Время:</label>
+                <input type="time" id="filter-time" onchange="loadWorkspaces()">
+            </div>
+        </div>
+
+        <div class="grid" id="desks-grid"></div>
+        <div id="message-box"></div>
+    </main>
+    
+    <footer>&copy; 2026 КОВОРКИНГ В ЛОФТЕ. Все права защищены.</footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title" style="text-align: center; font-family: 'Playfair Display', serif;">Бронирование</h2>
+            <p id="modal-price-info" style="text-align: center; color: #777; margin-bottom: 20px;"></p>
+            
+            <form id="booking-form">
+                <input type="hidden" id="book-id">
+                <input type="hidden" id="base-price">
+                
+                <label>Ваше ФИО:</label>
+                <input type="text" id="book-fio" required placeholder="Иванов Иван">
+                
+                <label>Дата:</label>
+                <input type="date" id="book-date" required>
+                
+                <label>Время начала:</label>
+                <input type="time" id="book-time" required>
+                
+                <label>На сколько часов:</label>
+                <select id="book-duration" onchange="calculateTotal()">
+                    <option value="1">1 час</option>
+                    <option value="2">2 часа</option>
+                    <option value="3">3 часа</option>
+                    <option value="4">4 часа</option>
+                    <option value="5">5 часов(max)</option>
+                </select>
+                
+                <div id="total-display">
+                    Итого: 0 ₽
+                </div>
+
+                <button type="submit" style="margin-top: 15px;">Подтвердить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+    <script>
+    function loginAdmin() {
+        const pass = prompt("Введите пароль администратора:");
+        if (pass === null) return; // Если нажали "Отмена"
+
+        fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: pass })
+        })
+        .then(res => {
+            if (res.ok) {
+                window.location.href = '/admin.html'; // Перекидываем в админку
+            } else {
+                alert("❌ Неверный пароль! Попробуйте снова.");
+            }
+        });
+    }
+</script>
+</body>
+</html>

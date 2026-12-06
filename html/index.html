@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CoworkingSpace | Главная</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">COWORKINGSPACE</a>
+            <ul>
+                <li><a href="index.html" class="active">ГЛАВНАЯ</a></li>
+                <li><a href="services.html">УСЛУГИ</a></li>
+                <li><a href="contacts.html">КОНТАКТЫ</a></li>
+                <li><a href="booking.html">БРОНИРОВАНИЕ</a></li>
+                <li><a href="#" style="color: #c62828;" onclick="event.preventDefault(); loginAdmin();">АДМИН</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1 style="font-size: 36px;">ДОБРО ПОЖАЛОВАТЬ В COWORKINGSPACE</h1>
+        <p class="subtitle">Идеальное место для работы, учебы и нетворкинга в самом центре города.</p>
+        
+        <div class="grid">
+            <!-- Карточка 1 -->
+            <div class="card">
+                <img src="/images/about1.jpg" class="card-img" alt="Уютная атмосфера">
+                <div class="card-content">
+                    <h3>Уютная атмосфера</h3>
+                    <p>Строгий лофт, мягкий свет и удобные кресла помогут вам сосредоточиться на важных задачах.</p>
+                </div>
+            </div>
+            <!-- Карточка 2 -->
+            <div class="card">
+                <img src="/images/about2.jpg" class="card-img" alt="Быстрый интернет">
+                <div class="card-content">
+                    <h3>Быстрый интернет</h3>
+                    <p>Стабильный Wi-Fi на всей территории. Никаких зависаний во время важных созвонов.</p>
+                </div>
+            </div>
+            <!-- Карточка 3 -->
+            <div class="card">
+                <img src="/images/about3.jpg" class="card-img" alt="Бесплатный кофе">
+                <div class="card-content">
+                    <h3>Бесплатный кофе</h3>
+                    <p>Ароматный кофе и свежие снеки доступны всем нашим резидентам в течение рабочего дня.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>&copy; 2026 COWORKINGSPACE. Все права защищены.</footer>
+
+    <script>
+        function loginAdmin() {
+            const pass = prompt("Введите пароль администратора:");
+            if (pass === null) return;
+            fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: pass })
+            }).then(res => {
+                if (res.ok) window.location.href = '/admin.html';
+                else alert("❌ Неверный пароль!");
+            });
+        }
+    </script>
+</body>
+</html>

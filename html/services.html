@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CoworkingSpace | Услуги</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">COWORKINGSPACE</a>
+            <ul>
+                <li><a href="index.html">ГЛАВНАЯ</a></li>
+                <li><a href="services.html" class="active">УСЛУГИ</a></li>
+                <li><a href="contacts.html">КОНТАКТЫ</a></li>
+                <li><a href="booking.html">БРОНИРОВАНИЕ</a></li>
+                <li><a href="#" style="color: #c62828;" onclick="event.preventDefault(); loginAdmin();">АДМИН</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1 style="font-size: 36px;">НАШИ ПЛАТНЫЕ УСЛУГИ</h1>
+        <p class="subtitle">Выберите формат работы, который подходит именно вам.</p>
+        
+        <div class="grid">
+            <!-- Карточка 1 -->
+            <div class="card">
+                <img src="/images/service1.jpg" class="card-img" alt="Горячий стол">
+                <div class="card-content">
+                    <h3>Комфортный стол</h3>
+                    <p>Любой свободый столик в наших залах. Идеально для фрилансеров.</p>
+                    <p style="margin-top: auto; padding-top: 15px; font-weight: bold; color: var(--loft-blue);">300-600 ₽ / час</p>
+                </div>
+            </div>
+            <!-- Карточка 2 -->
+            <div class="card">
+                <img src="/images/service2.jpg" class="card-img" alt="Переговорная комната">
+                <div class="card-content">
+                    <h3>Переговорная комната</h3>
+                    <p>Изолированное помещение с проектором и маркерной доской для командных встреч.</p>
+                    <p style="margin-top: auto; padding-top: 15px; font-weight: bold; color: var(--loft-blue);">1200 ₽ / час</p>
+                </div>
+            </div>
+            <!-- Карточка 3 -->
+            <div class="card">
+                <img src="/images/service3.jpg" class="card-img" alt="Постоянное место">
+                <div class="card-content">
+                    <h3>Уютный диван</h3>
+                    <p>Приятная и тихая атмофсера в лаундж-зоне.</p>
+                    <p style="margin-top: auto; padding-top: 15px; font-weight: bold; color: var(--loft-blue);">800 ₽ / месяц</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>&copy; 2026 COWORKINGSPACE. Все права защищены.</footer>
+
+    <script>
+        function loginAdmin() {
+            const pass = prompt("Введите пароль администратора:");
+            if (pass === null) return;
+            fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: pass })
+            }).then(res => {
+                if (res.ok) window.location.href = '/admin.html';
+                else alert("❌ Неверный пароль!");
+            });
+        }
+    </script>
+</body>
+</html>
